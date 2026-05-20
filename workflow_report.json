@@ -1,0 +1,62 @@
+{
+  "workflow_started": "2026-05-20T20:25:19.369919",
+  "workflow_completed": "2026-05-20T20:25:21.437205",
+  "total_events": 4,
+  "order_details": {
+    "order_id": "0e64c00e",
+    "pizza_name": "Margherita",
+    "total_price": 15.59
+  },
+  "events": [
+    {
+      "timestamp": "2026-05-20T20:25:19.369919",
+      "type": "workflow_start",
+      "data": {
+        "user_request": "I'd like to order a large Margherita pizza for delivery to 123 Main Street"
+      }
+    },
+    {
+      "timestamp": "2026-05-20T20:25:21.415206",
+      "type": "order_placed",
+      "data": {
+        "order_id": "0e64c00e",
+        "pizza_name": "Margherita",
+        "size": "large",
+        "total_price": 15.59,
+        "estimated_time": 39
+      }
+    },
+    {
+      "timestamp": "2026-05-20T20:25:21.436387",
+      "type": "delivery_scheduled",
+      "data": {
+        "order_id": "0e64c00e",
+        "response": "Delivery for order 0e64c00e has been scheduled for 2026-05-20T21:24:00. A notification has been sent to the customer."
+      }
+    },
+    {
+      "timestamp": "2026-05-20T20:25:21.437205",
+      "type": "workflow_complete",
+      "data": {
+        "success": true,
+        "workflow_completed": true,
+        "order_details": {
+          "order_id": "0e64c00e",
+          "pizza_name": "Margherita",
+          "size": "large",
+          "quantity": 1,
+          "total_price": 15.59,
+          "delivery_address": "123 Main Street",
+          "estimated_preparation_time": 39,
+          "estimated_delivery": "2026-05-20T21:04:21.409264",
+          "status": "confirmed"
+        },
+        "workflow_history_length": 3,
+        "phases_completed": [
+          "order_placement",
+          "delivery_coordination"
+        ]
+      }
+    }
+  ]
+}

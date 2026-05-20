@@ -1,0 +1,661 @@
+/* CSS Design System - Mission Pizza */
+:root {
+    --bg-main: #0b0c10;
+    --bg-card: rgba(31, 38, 52, 0.4);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #f5f6f8;
+    --text-secondary: #9aa0a6;
+    
+    /* Theme Colors */
+    --color-orange: #ff5e36;
+    --color-orange-glow: rgba(255, 94, 54, 0.4);
+    --color-yellow: #ffbe1a;
+    --color-yellow-glow: rgba(255, 190, 26, 0.3);
+    --color-green: #2ecc71;
+    --color-green-glow: rgba(46, 204, 113, 0.3);
+    --color-purple: #9b59b6;
+    --color-purple-glow: rgba(155, 89, 182, 0.3);
+    --color-blue: #3498db;
+    --color-blue-glow: rgba(52, 152, 219, 0.3);
+    --color-cyan: #1abc9c;
+    
+    /* Font Families */
+    --font-sans: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    background-image: radial-gradient(circle at 10% 20%, rgba(255, 94, 54, 0.05) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(155, 89, 182, 0.05) 0%, transparent 40%);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* App Layout Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 16px;
+}
+
+/* Header Area */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pizza-icon {
+    font-size: 28px;
+    animation: rotate 6s linear infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.logo-area h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+}
+
+.logo-area h1 span {
+    color: var(--color-orange);
+    text-shadow: 0 0 10px var(--color-orange-glow);
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(46, 204, 113, 0.05);
+    border: 1px solid rgba(46, 204, 113, 0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-green);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-green);
+    box-shadow: 0 0 8px var(--color-green-glow);
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Grid Dashboard Workspace */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr 360px;
+    gap: 16px;
+    flex: 1;
+    min-height: 0; /* Important for grid item overflow */
+}
+
+/* General Panel Styling */
+.panel {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0; /* Critical for scrollable containers inside */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.panel-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.panel-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.panel-subtitle {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* Left Panel: Pizza Menu Grid */
+.menu-panel {
+    overflow-y: auto;
+}
+
+.menu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+}
+
+.menu-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 94, 54, 0.3);
+}
+
+.pizza-img-container {
+    height: 130px;
+    position: relative;
+    background-color: rgba(0,0,0,0.2);
+}
+
+.pizza-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: scale 0.3s ease;
+}
+
+.menu-card:hover .pizza-img {
+    scale: 1.05;
+    opacity: 1;
+}
+
+.price-tag {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: var(--color-orange);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.pizza-info {
+    padding: 12px;
+}
+
+.pizza-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.pizza-info p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+.pizza-sizes {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.size-pill {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+/* Middle Panel: Prompt Input & Control */
+.agent-panel {
+    grid-column: 2;
+}
+
+.prompt-container {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+}
+
+#prompt-input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#prompt-input:focus {
+    border-color: var(--color-orange);
+    box-shadow: 0 0 10px rgba(255, 94, 54, 0.15);
+}
+
+/* Execute Glow Button */
+.glow-button {
+    position: relative;
+    background: var(--color-orange);
+    border: none;
+    border-radius: 8px;
+    padding: 0 24px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    overflow: hidden;
+    transition: transform 0.1s ease;
+}
+
+.glow-button:hover {
+    transform: translateY(-1px);
+}
+
+.glow-button:active {
+    transform: translateY(1px);
+}
+
+.glow-button span {
+    position: relative;
+    z-index: 2;
+}
+
+.glow-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+    z-index: 1;
+}
+
+.preset-prompts {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.preset-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.preset-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+    background: rgba(255, 94, 54, 0.1);
+    border-color: rgba(255, 94, 54, 0.3);
+    color: var(--text-primary);
+}
+
+/* Agent Log Terminal Console */
+.console-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 16px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: #06080b;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.console-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.console-tabs .tab {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.console-tabs .tab.active {
+    color: var(--color-orange);
+    border-bottom: 2px solid var(--color-orange);
+    padding-bottom: 2px;
+}
+
+.console-actions button {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 11px;
+    cursor: pointer;
+    transition: color 0.1s ease;
+}
+
+.console-actions button:hover {
+    color: var(--text-primary);
+}
+
+.console-body {
+    flex: 1;
+    padding: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-y: auto;
+    color: #a9b2c3;
+}
+
+/* Log Formatting */
+.log-line {
+    margin-bottom: 10px;
+    animation: fadeIn 0.2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.system-tag { color: var(--color-cyan); font-weight: bold; }
+.ord-tag { color: var(--color-orange); font-weight: bold; }
+.sch-tag { color: var(--color-purple); font-weight: bold; }
+.tool-tag { color: var(--color-yellow); }
+.success-tag { color: var(--color-green); font-weight: bold; }
+.error-tag { color: #e74c3c; font-weight: bold; }
+
+.log-indent {
+    padding-left: 20px;
+    border-left: 2px solid rgba(255, 255, 255, 0.05);
+    margin: 4px 0 8px 10px;
+    color: #8a939e;
+    white-space: pre-wrap;
+}
+
+/* Right Panel: Delivery Calendar */
+.calendar-card {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.calendar-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.calendar-display {
+    background: rgba(255,255,255,0.01);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.calendar-day-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--color-orange);
+    margin-bottom: 10px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.slots-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.time-slot {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    padding: 8px 0;
+    border-radius: 6px;
+    font-size: 12px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    transition: all 0.3s ease;
+}
+
+.time-slot.booked {
+    background: var(--color-yellow-glow);
+    border-color: var(--color-yellow);
+    color: var(--color-yellow);
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(255, 190, 26, 0.2);
+    animation: flashGlow 2s infinite alternate;
+}
+
+@keyframes flashGlow {
+    0% { box-shadow: 0 0 4px rgba(255, 190, 26, 0.1); }
+    100% { box-shadow: 0 0 12px rgba(255, 190, 26, 0.4); }
+}
+
+/* Right Panel: Orders Board */
+.orders-board {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    min-height: 0;
+}
+
+.orders-board h3 {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.orders-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.no-orders-msg {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 30px 10px;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+}
+
+.order-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.order-price {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--color-orange);
+}
+
+.order-details-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Order Progress Bar Styling */
+.order-progress {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-top: 6px;
+    padding-top: 10px;
+}
+
+.order-progress::before {
+    content: '';
+    position: absolute;
+    top: 13px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    z-index: 1;
+}
+
+.progress-line {
+    position: absolute;
+    top: 13px;
+    left: 0;
+    height: 2px;
+    background: var(--color-green);
+    z-index: 2;
+    transition: width 0.5s ease;
+}
+
+.progress-step {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3a414f;
+    z-index: 3;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.progress-step::after {
+    content: attr(data-label);
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 8px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-step.active {
+    background: var(--color-green);
+    box-shadow: 0 0 6px var(--color-green-glow);
+}
+
+.progress-step.active::after {
+    color: var(--color-green);
+    font-weight: bold;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}

@@ -1,0 +1,129 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Mission Pizza API",
+    "version": "1.0.0",
+    "description": "Pizza ordering and management API"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "Local development server"
+    }
+  ],
+  "paths": {
+    "/menu": {
+      "get": {
+        "operationId": "getMenu",
+        "summary": "Get available pizzas",
+        "description": "Returns list of all available pizzas with prices",
+        "responses": {
+          "200": {
+            "description": "List of pizzas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pizzas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {"type": "string"},
+                          "name": {"type": "string"},
+                          "description": {"type": "string"},
+                          "price": {"type": "number"},
+                          "sizes": {
+                            "type": "array",
+                            "items": {"type": "string"}
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "operationId": "placeOrder",
+        "summary": "Place a pizza order",
+        "description": "Create a new pizza order",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pizza_name": {"type": "string"},
+                  "size": {"type": "string"},
+                  "quantity": {"type": "integer"},
+                  "delivery_address": {"type": "string"}
+                },
+                "required": ["pizza_name", "size", "quantity", "delivery_address"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Order placed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {"type": "string"},
+                    "status": {"type": "string"},
+                    "estimated_time": {"type": "integer"},
+                    "total_price": {"type": "number"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{order_id}": {
+      "get": {
+        "operationId": "getOrderStatus",
+        "summary": "Get order status",
+        "description": "Retrieve the status of a specific order",
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {"type": "string"},
+                    "pizza_name": {"type": "string"},
+                    "status": {"type": "string"},
+                    "estimated_time": {"type": "integer"},
+                    "total_price": {"type": "number"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

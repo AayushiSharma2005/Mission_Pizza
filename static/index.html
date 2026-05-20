@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Pizza - AI Orchestrator Dashboard</title>
+    <meta name="description" content="AI-ready pizza ordering control center with real-time agent coordination logging.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation / Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="pizza-icon">🍕</span>
+                <h1>MISSION <span>PIZZA</span></h1>
+                <span class="badge">AI Orchestration V1.0</span>
+            </div>
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="status-dot online"></span>
+                    <span id="connection-status">Orchestrator Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Workspace -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Interactive Menu -->
+            <section class="panel menu-panel" aria-labelledby="menu-heading">
+                <div class="panel-header">
+                    <h2 id="menu-heading">Our Pizza Menu</h2>
+                    <p class="panel-subtitle">Available varieties, sizes, and prices</p>
+                </div>
+                <div class="menu-grid" id="menu-container">
+                    <!-- Dynamic menu cards will be injected here -->
+                    <div class="loading-placeholder">Loading Menu...</div>
+                </div>
+            </section>
+
+            <!-- Middle Panel: Agent Orchestration Hub -->
+            <section class="panel agent-panel" aria-labelledby="agent-heading">
+                <div class="panel-header">
+                    <h2 id="agent-heading">AI Agent Control Hub</h2>
+                    <p class="panel-subtitle">Enter order instructions in natural language</p>
+                </div>
+                
+                <div class="prompt-container">
+                    <div class="input-wrapper">
+                        <textarea id="prompt-input" placeholder="e.g., I'd like to order a large Margherita pizza for delivery to 123 Main Street" rows="2"></textarea>
+                        <button id="submit-btn" class="glow-button">
+                            <span>Execute Agents</span>
+                            <div class="glow-effect"></div>
+                        </button>
+                    </div>
+                    <div class="preset-prompts">
+                        <span class="preset-label">Try presets:</span>
+                        <button class="preset-btn" data-prompt="I'd like to order a large Margherita pizza for delivery to 123 Main Street">Margherita Preset</button>
+                        <button class="preset-btn" data-prompt="Can I get 2 medium pepperoni pizzas delivered to 456 Oak Avenue?">Pepperoni Preset</button>
+                        <button class="preset-btn" data-prompt="Order a small Vegetarian pizza to 789 Pine Road">Vegetarian Preset</button>
+                    </div>
+                </div>
+
+                <!-- Agent Logging Console -->
+                <div class="console-wrapper">
+                    <div class="console-header">
+                        <div class="console-tabs">
+                            <span class="tab active">Agent Thought Log</span>
+                        </div>
+                        <div class="console-actions">
+                            <button id="clear-console-btn">Clear Log</button>
+                        </div>
+                    </div>
+                    <div class="console-body" id="console-output">
+                        <div class="console-welcome">
+                            <span class="system-tag">[SYSTEM]</span> Ready. Enter a prompt above to launch the Ordering & Scheduling Agents.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Order Status & Calendar -->
+            <section class="panel tracking-panel" aria-labelledby="tracking-heading">
+                <div class="panel-header">
+                    <h2 id="tracking-heading">Live Order Tracking</h2>
+                    <p class="panel-subtitle">Current status and delivery schedule</p>
+                </div>
+
+                <div class="tracking-content">
+                    <!-- Delivery Calendar visualization -->
+                    <div class="calendar-card">
+                        <h3>Delivery Schedule</h3>
+                        <div class="calendar-display" id="calendar-slots">
+                            <div class="calendar-day-label" id="current-day-name">TODAY</div>
+                            <div class="slots-grid">
+                                <div class="time-slot" data-time="18:00">18:00</div>
+                                <div class="time-slot" data-time="19:00">19:00</div>
+                                <div class="time-slot" data-time="20:00">20:00</div>
+                                <div class="time-slot" data-time="21:00">21:00</div>
+                                <div class="time-slot" data-time="22:00">22:00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active orders board -->
+                    <div class="orders-board">
+                        <h3>Active Orders</h3>
+                        <div class="orders-list" id="orders-list">
+                            <div class="no-orders-msg">No active orders. Place one using the agent hub.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>
