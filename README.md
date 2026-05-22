@@ -16,6 +16,8 @@ Built using **Python**, **Flask**, **Model Context Protocol (MCP)**, and the **A
 > In this project, we automatically convert our standard OpenAPI endpoints into an **MCP "USB port"**, allowing any compatible AI agent to plug in and immediately start placing orders.
 
 ---
+Demo Video
+https://drive.google.com/file/d/1yE6RhLiqBzlufIezyAHHOStUoAkn1uri/view?usp=sharing
 
 ## 🚀 Key Features
 
