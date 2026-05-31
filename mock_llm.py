@@ -39,31 +39,68 @@ class MockMessages:
             # Parse user prompt
             prompt = messages[0]["content"]
             
+            # Extract the actual user request from the system prompt template if present
+            user_req_match = re.search(r'User request:\s*"(.*?)"', prompt, re.DOTALL)
+            if user_req_match:
+                user_req = user_req_match.group(1).strip()
+            else:
+                user_req = prompt.strip()
+                
+            prompt_lower = user_req.lower()
+            
             # Simple extraction regex or defaults
             pizza_name = "Margherita"
             size = "large"
             quantity = 1
             delivery_address = "123 Main Street"
             
-            if "pepperoni" in prompt.lower():
+            if "pepperoni" in prompt_lower:
                 pizza_name = "Pepperoni"
-            elif "vegetarian" in prompt.lower():
+            elif "vegetarian" in prompt_lower:
                 pizza_name = "Vegetarian"
+            elif "bbq chicken" in prompt_lower or "bbq" in prompt_lower:
+                pizza_name = "BBQ Chicken"
+            elif "four cheese" in prompt_lower or "cheese" in prompt_lower or "chees" in prompt_lower:
+                pizza_name = "Four Cheese"
+            else:
+                pizza_name = "Margherita"
                 
-            if "medium" in prompt.lower():
+            if "medium" in prompt_lower:
                 size = "medium"
-            elif "small" in prompt.lower():
+            elif "small" in prompt_lower:
                 size = "small"
+            elif "large" in prompt_lower:
+                size = "large"
                 
             # Quantity extraction
-            qty_match = re.search(r'(\d+)\s+(medium|large|small|pizza)', prompt.lower())
+            qty_match = re.search(r'(\d+)\s*(?:x|medium|large|small|pizza|pepperoni|margherita|vegetarian|bbq|four|cheese|chees)', prompt_lower)
             if qty_match:
                 quantity = int(qty_match.group(1))
+            else:
+                nums = re.findall(r'\b\d+\b', prompt_lower)
+                for num in nums:
+                    val = int(num)
+                    if val < 10:
+                        quantity = val
+                        break
                 
             # Address extraction
-            addr_match = re.search(r'delivery to\s+([^,\n\.]+)', prompt, re.IGNORECASE)
-            if addr_match:
-                delivery_address = addr_match.group(1).strip().strip('"\'')
+            address_patterns = [
+                r'(?:\bdelivery to|\bdelivered to|\bdeliver to|\bsent to|\bto|\bat)\s+([0-9]+\s+[A-Za-z0-9\s]+?(?:Street|St|Avenue|Ave|Road|Rd|Way|Lane|Ln|Drive|Dr|Boulevard|Blvd|Court|Ct|Circle|Cir|Place|Pl|Pine|Oak|Main|Elm|Maple))',
+                r'(?:\bdelivery to|\bdelivered to|\bdeliver to|\bsent to|\baddress:|\bat)\s+([^,\n\.]+)',
+                r'\bto\s+([0-9]+\s+[^,\n\.]+)',
+                r'([0-9]+\s+[A-Za-z0-9\s]+(?:Street|St|Avenue|Ave|Road|Rd|Way|Lane|Ln|Drive|Dr|Boulevard|Blvd|Court|Ct|Circle|Cir|Place|Pl|Pine|Oak|Main|Elm|Maple))'
+            ]
+            
+            for pattern in address_patterns:
+                match = re.search(pattern, user_req, re.IGNORECASE)
+                if match:
+                    delivery_address = match.group(1).strip().strip('"\'')
+                    break
+                    
+            # If no address is found, use a sensible default
+            if not delivery_address or delivery_address.lower().strip() in ["something cheesy", "cheesy", "pizza", "large", "medium", "small"]:
+                delivery_address = "123 Main Street"
             
             tool_input = {
                 "pizza_name": pizza_name,

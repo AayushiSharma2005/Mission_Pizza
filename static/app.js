@@ -117,13 +117,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.createElement('div');
             card.className = 'order-card';
             
-            // Map status code to steps
+            // Map status code to steps (including Delivered)
             const statusMap = {
                 'confirmed': 1,
                 'preparing': 2,
                 'baking': 3,
-                'quality_check': 4,
-                'ready_for_pickup': 5,
+                'quality_check': 3, // Group QA with Bake
+                'ready_for_pickup': 4,
+                'delivered': 5,
                 'scheduled': 5
             };
             
@@ -147,8 +148,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="progress-step ${currentStep >= 1 ? 'active' : ''}" data-label="Placed"></div>
                     <div class="progress-step ${currentStep >= 2 ? 'active' : ''}" data-label="Prep"></div>
                     <div class="progress-step ${currentStep >= 3 ? 'active' : ''}" data-label="Bake"></div>
-                    <div class="progress-step ${currentStep >= 4 ? 'active' : ''}" data-label="QA"></div>
-                    <div class="progress-step ${currentStep >= 5 ? 'active' : ''}" data-label="Ready"></div>
+                    <div class="progress-step ${currentStep >= 4 ? 'active' : ''}" data-label="Ready"></div>
+                    <div class="progress-step ${currentStep >= 5 ? 'active' : ''}" data-label="Delivered"></div>
                 </div>
             `;
             ordersList.appendChild(card);

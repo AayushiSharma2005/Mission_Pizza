@@ -138,20 +138,22 @@ def get_order_status(order_id):
     
     order = ORDERS[order_id].copy()
     
-    # Simulate order status progression
+    # Simulate order status progression in seconds for the live demo/video recordings
     created_time = datetime.fromisoformat(order['created_at'])
-    elapsed = (datetime.now() - created_time).total_seconds() / 60
+    elapsed = (datetime.now() - created_time).total_seconds()
     
-    if elapsed < 5:
+    if elapsed < 8:
         order['status'] = 'confirmed'
-    elif elapsed < 10:
+    elif elapsed < 16:
         order['status'] = 'preparing'
-    elif elapsed < 20:
+    elif elapsed < 24:
         order['status'] = 'baking'
-    elif elapsed < 25:
+    elif elapsed < 32:
         order['status'] = 'quality_check'
-    else:
+    elif elapsed < 40:
         order['status'] = 'ready_for_pickup'
+    else:
+        order['status'] = 'delivered'
     
     return jsonify(order), 200
 
